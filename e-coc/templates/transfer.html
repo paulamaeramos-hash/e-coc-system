@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Initiate Custody Transfer</h2>
+  <p><strong>Evidence ID:</strong> {{ item.evidence_id }} ({{ item.evidence_type }})</p>
+  <p><strong>Current Custodian:</strong> {{ session.get('full_name') }}</p>
+
+  <hr style="margin: 20px 0;">
+
+  <!-- Camera QR Scanner Viewport -->
+  <div class="card" style="background: #fdfdfd; border: 1px dashed #ccc;">
+    <h4>Option A: Scan Receiving Personnel QR</h4>
+    <div id="reader" style="width: 100%; max-width: 400px; margin: 0 auto;"></div>
+  </div>
+
+  <form method="POST" style="margin-top: 20px;">
+    <h4>Option B: Select Verified Member Details</h4>
+    
+    <div class="form-group">
+      <label for="receiver_personnel_id">Receiving Personnel ID:</label>
+      <select name="receiver_personnel_id" id="receiver_personnel_id" required>
+        <option value="">-- Select Receiving Officer --</option>
+        {% for member in group_members %}
+          <option value="{{ member.personnel_id }}">{{ member.full_name }} (ID: {{ member.personnel_id }} — {{ member.position }})</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="purpose">Purpose of Transfer:</label>
+      <select name="purpose" id="purpose" required>
+        <option value="Laboratory Examination">Laboratory Examination</option>
+        <option value="Storage / Archival">Storage / Archival</option>
+        <option value="Further Investigation">Further Investigation</option>
+        <option value="Court Presentation">Court Presentation</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="location">Transfer/Destination Location:</label>
+      <input type="text" name="location" placeholder="e.g. Forensic Laboratory Room 302" required>
+    </div>
+
+    <div class="form-group">
+      <label for="notes">Additional Custody Notes:</label>
+      <textarea name="notes" rows="3" placeholder="Condition details, packaging state..."></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success" style="width: 100%; font-size: 1.1em;">Confirm & Register Transfer Transaction</button>
+  </form>
+</div>
+
+<script>
+  function onScanSuccess(decodedText, decodedResult) {
+    // Expecting payload format from Personnel QR
+    let selectElem = document.getElementById('receiver_personnel_id');
+    for (let i = 0; i < selectElem.options.length; i++) {
+      if (selectElem.options[i].value === decodedText) {
+        selectElem.selectedIndex = i;
+        alert("Personnel Identified via QR Code Scan: " + decodedText);
+        break;
+      }
+    }
+  }
+
+  let html5QrcodeScanner = new Html5QrcodeScanner("reader", { fps: 10, qrbox: 250 });
+  html5QrcodeScanner.render(onScanSuccess);
+</script>
+{% endblock %}

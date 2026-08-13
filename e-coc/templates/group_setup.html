@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 40px auto;">
+  <h2>Setup Evidence-Handling Group</h2>
+  <form method="POST">
+    <div class="form-group">
+      <label>Group / Unit Name:</label>
+      <input type="text" name="group_name" placeholder="e.g. CSI Evidence Handling Unit" required>
+    </div>
+    <div class="form-group">
+      <label>Office / Division:</label>
+      <input type="text" name="office" placeholder="e.g. Crime Scene Investigation Division" required>
+    </div>
+    <button type="submit" class="btn btn-success" style="width: 100%;">Create Group</button>
+  </form>
+</div>
+{% endblock %}

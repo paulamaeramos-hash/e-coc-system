@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Evidence Profile: {{ item.evidence_id }}</h2>
+  <span class="badge badge-success">{{ item.status }}</span>
+  <hr style="margin: 15px 0; border: 0; border-top: 1px solid #eee;">
+  
+  <div class="grid">
+    <div>
+      <p><strong>Case Number:</strong> {{ item.case_number }}</p>
+      <p><strong>Type:</strong> {{ item.evidence_type }}</p>
+      <p><strong>Description:</strong> {{ item.description }}</p>
+      <p><strong>Location Found:</strong> {{ item.location_found }}</p>
+      <p><strong>Date Collected:</strong> {{ item.date_collected }}</p>
+      <p><strong>Packaging:</strong> {{ item.packaging_type }}</p>
+      <p><strong>Registered By:</strong> {{ item.reg_by_name }}</p>
+      <p><strong>Current Custodian:</strong> <mark>{{ item.custodian_name }}</mark></p>
+      
+      {% if session.get('user_id') == item.current_custodian %}
+        <a href="{{ url_for('transfer', id=item.id) }}" class="btn btn-success" style="margin-top: 15px;">Transfer Custody</a>
+      {% endif %}
+    </div>
+
+    <div style="text-align: center; border-left: 1px solid #eee; padding-left: 20px;">
+      <h4>Evidence QR Label</h4>
+      <div id="qrcode" style="display: flex; justify-content: center; margin-bottom: 10px;"></div>
+      <small style="color: #666;">Identifier: {{ item.qr_identifier }}</small><br>
+      <button onclick="window.print()" class="btn btn-secondary" style="margin-top: 15px;">Print QR Label</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Chronological Chain of Custody History</h3>
+  <div class="timeline">
+    {% for entry in history %}
+      <div class="timeline-item">
+        <strong style="color: var(--highlight-color);">{{ entry.timestamp }}</strong> — <span>Transaction ID: {{ entry.transaction_id }}</span>
+        <p style="margin: 5px 0;">
+          <strong>From:</strong> {{ entry.rel_name }} ({{ entry.rel_pos }}) &rarr; 
+          <strong>To:</strong> {{ entry.rec_name }} ({{ entry.rec_pos }})
+        </p>
+        <p style="margin: 5px 0;"><strong>Purpose:</strong> {{ entry.purpose }} | <strong>Location:</strong> {{ entry.location }}</p>
+        {% if entry.notes %}<p style="margin: 5px 0; font-style: italic; color: #555;">Notes: {{ entry.notes }}</p>{% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<script>
+  window.onload = function() {
+    new QRCode(document.getElementById("qrcode"), {
+      text: "{{ item.qr_identifier }}",
+      width: 128,
+      height: 128
+    });
+  }
+</script>
+{% endblock %}

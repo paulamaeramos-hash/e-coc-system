@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Register New Evidence Item</h2>
+  <form method="POST">
+    <div class="grid">
+      <div class="form-group">
+        <label>Evidence ID:</label>
+        <input type="text" name="evidence_id" placeholder="e.g. E-2026-00017" required>
+      </div>
+      <div class="form-group">
+        <label>Case Number:</label>
+        <input type="text" name="case_number" placeholder="e.g. 26-0814-CSI-017" required>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="form-group">
+        <label>Evidence Type:</label>
+        <input type="text" name="evidence_type" placeholder="e.g. Mobile Phone, Firearm, Document" required>
+      </div>
+      <div class="form-group">
+        <label>Packaging Type:</label>
+        <input type="text" name="packaging_type" placeholder="e.g. Sealed Evidence Bag" required>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Location Found:</label>
+      <input type="text" name="location_found" required>
+    </div>
+    <div class="form-group">
+      <label>Date & Time Collected:</label>
+      <input type="datetime-local" name="date_collected" required>
+    </div>
+    <div class="form-group">
+      <label>Description:</label>
+      <textarea name="description" rows="2" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-success">Register Evidence & Generate QR</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Registered Evidence Repository</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Evidence ID</th>
+        <th>Case Number</th>
+        <th>Type</th>
+        <th>Current Custodian</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in evidence_list %}
+      <tr>
+        <td><strong>{{ item.evidence_id }}</strong></td>
+        <td>{{ item.case_number }}</td>
+        <td>{{ item.evidence_type }}</td>
+        <td>{{ item.custodian_name }}</td>
+        <td><span class="badge badge-success">{{ item.status }}</span></td>
+        <td><a href="{{ url_for('evidence_detail', id=item.id) }}" class="btn">View & Chain</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

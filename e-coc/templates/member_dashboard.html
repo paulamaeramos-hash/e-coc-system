@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Welcome, {{ user.full_name }}</h2>
+  <p><strong>Position:</strong> {{ user.position }}</p>
+  <p><strong>Personnel ID:</strong> {{ user.personnel_id }}</p>
+  <p><strong>Assigned Group:</strong> {{ group.group_name if group else 'None' }}</p>
+</div>
+<div class="card" style="text-align: center;">
+  <h3>Your Personnel QR Code</h3>
+  <div id="personnel-qr" style="display: flex; justify-content: center; margin: 15px 0;"></div>
+  <small>Show this QR code to transfer custody of evidence items.</small>
+</div>
+
+<script>
+  window.onload = function() {
+    new QRCode(document.getElementById("personnel-qr"), {
+      text: "{{ user.personnel_id }}",
+      width: 128,
+      height: 128
+    });
+  }
+</script>
+{% endblock %}

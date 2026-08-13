@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 20px auto;">
+  <h2>Account Registration</h2>
+  <form method="POST">
+    <div class="form-group">
+      <label>Account Type:</label>
+      <select name="role" required>
+        <option value="MEMBER">Member Personnel</option>
+        <option value="ADMIN">Administrator</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Full Name:</label>
+      <input type="text" name="full_name" required>
+    </div>
+    <div class="form-group">
+      <label>Personnel ID:</label>
+      <input type="text" name="personnel_id" required>
+    </div>
+    <div class="form-group">
+      <label>Position / Rank:</label>
+      <input type="text" name="position" required>
+    </div>
+    <div class="form-group">
+      <label>Group / Unit Code (Members Only):</label>
+      <select name="group_id">
+        <option value="">-- Select Group --</option>
+        {% for g in groups %}
+          <option value="{{ g.id }}">{{ g.group_name }} (Code: {{ g.group_code }})</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Email Address:</label>
+      <input type="email" name="email" required>
+    </div>
+    <div class="form-group">
+      <label>Password:</label>
+      <input type="password" name="password" required>
+    </div>
+    <button type="submit" class="btn btn-success" style="width: 100%;">Submit Registration</button>
+  </form>
+</div>
+{% endblock %}
