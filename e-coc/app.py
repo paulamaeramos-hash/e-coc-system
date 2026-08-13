@@ -136,11 +136,9 @@ def register():
         password_hash = generate_password_hash(password)
 
         cursor = db.cursor()
-        cursor.execute("SELECT COUNT(*) as count FROM users WHERE role = 'ADMIN'")
-        admin_count = cursor.fetchone()['count']
         
         status = 'PENDING'
-        if role == 'ADMIN' and admin_count == 0:
+        if role == 'ADMIN':
             status = 'APPROVED'
 
         try:
